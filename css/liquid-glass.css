@@ -36,7 +36,7 @@
     z-index: 0;
 }
 
-:where(.glass-nav, .glass-card, .page-tabs, .video-modal-content, .repo-tile, .video-card, .featured-project-card, .contact-btn, .skill-badge, .game-bubble, .tab-btn, .theme-toggle) > * {
+:where(.glass-nav, .glass-card, .page-tabs, .video-modal-content, .repo-tile, .video-card, .featured-project-card, .contact-btn, .skill-badge, .thanks-btn, .tab-btn, .theme-toggle) > * {
     position: relative;
     z-index: 1;
 }
@@ -48,7 +48,7 @@
     box-shadow: 0 4px 16px rgba(38,33,45,.045);
 }
 
-:where(.tab-btn:not(.active), .filter-chip:not(.active), .skill-badge, .game-bubble, .contact-btn, .theme-toggle) {
+:where(.tab-btn:not(.active), .filter-chip:not(.active), .skill-badge, .contact-btn, .theme-toggle) {
     background: color-mix(in srgb, var(--surface-strong) 72%, transparent);
     border: 1px solid var(--outline);
 }

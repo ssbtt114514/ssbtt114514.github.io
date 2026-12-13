@@ -35,7 +35,7 @@ body.dark :where(.repo-tile, .video-card, .featured-project-card) {
     background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.045));
     border-color: var(--outline);
 }
-body.dark :where(.tab-btn:not(.active), .filter-chip:not(.active), .skill-badge, .game-bubble, .contact-btn, .theme-toggle) {
+body.dark :where(.tab-btn:not(.active), .filter-chip:not(.active), .skill-badge, .contact-btn, .theme-toggle) {
     background: rgba(255,255,255,.06);
     border-color: var(--outline);
 }
@@ -51,7 +51,7 @@ body.dark :where(.glass-nav, .glass-card, .page-tabs, .video-modal-content)::aft
 body.dark .lg-hover-highlight { display: none; }
 body.dark :where(.lg, .glass-nav, .glass-card, .page-tabs, .video-modal-content,
     .repo-tile, .video-card, .featured-project-card,
-    .tab-btn, .filter-chip, .skill-badge, .game-bubble, .contact-btn, .theme-toggle,
+    .tab-btn, .filter-chip, .skill-badge, .contact-btn, .theme-toggle,
     .avatar-circle, .avatar-circle-big, .brand-mark, .icon-btn) {
     box-shadow: none;
 }

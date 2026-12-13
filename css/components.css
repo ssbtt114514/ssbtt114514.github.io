@@ -57,7 +57,7 @@
 }
 
 .badge-group { display: flex; flex-wrap: wrap; gap: 8px; }
-.skill-badge, .game-bubble {
+.skill-badge {
     min-height: 38px;
     padding: 7px 12px;
     border-radius: 12px;
@@ -71,18 +71,7 @@
     font-weight: 700;
     transition: transform var(--motion-fast) var(--expressive), background var(--motion) var(--ease), color var(--motion) var(--ease);
 }
-.skill-badge:hover, .game-bubble:hover { transform: translateY(-2px); color: var(--text); background: var(--surface-strong); }
-
-.timeline-item {
-    display: grid;
-    grid-template-columns: minmax(76px, auto) 1fr;
-    align-items: center;
-    gap: 14px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--outline);
-    font-size: .86rem;
-}
-.timeline-item:last-child { border-bottom: 0; }
+.skill-badge:hover { transform: translateY(-2px); color: var(--text); background: var(--surface-strong); }
 
 .search-box, .bili-search-box { margin-bottom: 12px; }
 .search-box input, .bili-search-box input {
@@ -252,7 +241,6 @@
     .video-grid, .featured-projects-grid { grid-template-columns: 1fr; }
     .contact-buttons { gap: 8px; }
     .contact-btn { min-height: 48px; }
-    .timeline-item { grid-template-columns: 1fr; gap: 5px; }
 }
 
 /* ===== Loading / startup surface ===== */
@@ -306,7 +294,7 @@
 @keyframes progress-scan { 0% { transform: translateX(-115%); } 100% { transform: translateX(235%); } }
 
 /* Ripple host must clip only its own ripple */
-.tab-btn, .contact-btn, .filter-chip, .theme-toggle, .skill-badge, .game-bubble, .video-modal-btn, .avatar-circle-big { position: relative; overflow: hidden; }
+.tab-btn, .contact-btn, .filter-chip, .theme-toggle, .skill-badge, .thanks-btn, .video-modal-btn, .avatar-circle-big { position: relative; overflow: hidden; }
 
 /* ===== Module-specific compatibility / enhanced hierarchy ===== */
 .filter-wrapper { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }

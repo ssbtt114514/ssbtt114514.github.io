@@ -1,0 +1,305 @@
+/* =========================================================
+   thanks.css — 感谢栏：3D 星空舞台 / 人物卡片 / 特别标注
+   ========================================================= */
+
+/* ---------- Tab 上的特别标注 ---------- */
+.tab-btn--special {
+    position: relative;
+    color: #8a5a12;
+    background: linear-gradient(135deg, rgba(255, 214, 122, .34), rgba(255, 168, 76, .18));
+    border: 1px solid rgba(226, 165, 63, .42);
+}
+.tab-btn--special:hover {
+    color: #6f4707;
+    background: linear-gradient(135deg, rgba(255, 222, 148, .52), rgba(255, 178, 90, .3));
+}
+.tab-btn--special.active {
+    color: #fff;
+    background: linear-gradient(135deg, #f3b23f, #e8873a);
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(226, 140, 50, .34);
+}
+.tab-btn--special::after {
+    content: "★";
+    margin-left: 2px;
+    font-size: .72rem;
+    line-height: 1;
+    color: #e0952a;
+    text-shadow: 0 0 8px rgba(255, 196, 92, .9);
+}
+.tab-btn--special.active::after { color: #fff5da; text-shadow: 0 0 10px rgba(255, 226, 160, .95); }
+body.dark .tab-btn--special {
+    color: #ffd98a;
+    background: rgba(255, 183, 71, .13);
+    border-color: rgba(255, 183, 71, .32);
+}
+body.dark .tab-btn--special:hover { color: #ffe6ab; background: rgba(255, 183, 71, .22); }
+
+/* ---------- 页面骨架 ---------- */
+.thanks-wrap {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+
+.thanks-hero { position: relative; overflow: hidden; }
+
+.thanks-title { flex-wrap: wrap; row-gap: 8px; }
+.thanks-title > i { color: #e0952a; }
+
+/* 特别标注徽章 */
+.thanks-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #7a4a05;
+    background: linear-gradient(135deg, rgba(255, 224, 150, .92), rgba(255, 184, 86, .82));
+    border: 1px solid rgba(214, 150, 40, .5);
+    box-shadow: 0 4px 14px rgba(228, 150, 50, .28);
+    white-space: nowrap;
+}
+.thanks-flag i { color: #7a4a05; font-size: .78rem; }
+body.dark .thanks-flag {
+    color: #4a2c02;
+    background: linear-gradient(135deg, #ffd98a, #f0a63e);
+}
+
+.thanks-lead {
+    margin: 0 0 18px;
+    font-size: .92rem;
+    line-height: 1.75;
+    color: var(--text-2);
+}
+
+.thanks-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 26px;
+}
+.thanks-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.thanks-stat strong {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 260px;
+}
+.thanks-stat span { font-size: .7rem; color: var(--text-3); }
+.thanks-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--text-2);
+    background: var(--surface-soft);
+    border: 1px solid var(--outline);
+}
+.thanks-hint i { color: var(--primary); }
+
+/* ---------- 星空 + 人物卡 ---------- */
+.thanks-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 18px;
+    align-items: start;
+    min-width: 0;
+}
+
+.thanks-stage {
+    position: relative;
+    height: 560px;
+    padding: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(120% 90% at 50% 0%, #141a33 0%, #090c1c 55%, #05060f 100%);
+    border: 1px solid rgba(150, 175, 255, .18);
+}
+body.dark .thanks-stage {
+    background:
+        radial-gradient(120% 90% at 50% 0%, #101632 0%, #070a18 58%, #03040c 100%);
+}
+.thanks-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+}
+.thanks-stage canvas:active { cursor: grabbing; }
+
+/* HUD 按钮 */
+.thanks-hud {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    z-index: 3;
+}
+.thanks-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(160, 185, 255, .26);
+    background: rgba(16, 22, 46, .62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #d7e0ff;
+    font-size: .72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--motion-fast) var(--expressive), background var(--motion) var(--ease), border-color var(--motion) var(--ease);
+}
+.thanks-btn:hover { transform: translateY(-2px); background: rgba(30, 42, 84, .78); border-color: rgba(160, 185, 255, .5); }
+.thanks-btn:active { transform: scale(.96); }
+.thanks-btn.active { color: #2a1a02; background: linear-gradient(135deg, #ffd98a, #f0a63e); border-color: transparent; }
+.thanks-btn i { font-size: .76rem; }
+
+/* 载入状态 */
+.thanks-status {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    color: #cfd9ff;
+    background: rgba(12, 17, 38, .74);
+    border: 1px solid rgba(150, 175, 255, .22);
+    z-index: 2;
+}
+.thanks-status[hidden] { display: none; }
+.thanks-status i { color: #ffd98a; }
+.thanks-spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(180, 200, 255, .3);
+    border-top-color: #ffd98a;
+    animation: thanks-spin .9s linear infinite;
+}
+@keyframes thanks-spin { to { transform: rotate(360deg); } }
+
+/* 人物卡片：头像（上）· 名字（中）· 留言（下） */
+.thanks-panel {
+    position: sticky;
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 320px;
+    text-align: center;
+}
+.thanks-empty { color: var(--text-3); }
+.thanks-empty i { display: block; margin-bottom: 10px; font-size: 1.9rem; opacity: .45; }
+.thanks-empty p { font-size: .82rem; line-height: 1.7; }
+
+.thanks-person[hidden] { display: none; }
+.thanks-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    animation: thanks-pop 420ms var(--expressive) both;
+}
+@keyframes thanks-pop {
+    from { opacity: 0; transform: translateY(10px) scale(.96); }
+    to { opacity: 1; transform: none; }
+}
+
+.thanks-avatar {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    flex: 0 0 auto;
+}
+.thanks-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid rgba(240, 186, 92, .85);
+    box-shadow: 0 0 0 5px rgba(240, 186, 92, .12), 0 14px 32px rgba(8, 10, 24, .35);
+    background: var(--surface-soft);
+}
+.thanks-avatar span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #7a4a05;
+    background: linear-gradient(135deg, #ffd98a, #f0a63e);
+    border: 2px solid rgba(240, 186, 92, .85);
+}
+.thanks-avatar span[hidden] { display: none; }
+
+.thanks-name {
+    font-size: 1.26rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--text);
+    word-break: break-word;
+}
+.thanks-say {
+    max-width: 260px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: .88rem;
+    line-height: 1.7;
+    color: var(--text-2);
+    background: var(--surface-soft);
+    border: 1px solid var(--outline);
+    word-break: break-word;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+    .thanks-body { grid-template-columns: 1fr; }
+    .thanks-panel { position: static; min-height: 0; }
+    .thanks-stage { height: 460px; }
+    .thanks-hint { margin-left: 0; }
+}
+@media (max-width: 600px) {
+    .thanks-stage { height: 400px; }
+    .thanks-meta { gap: 12px 18px; }
+    .thanks-stat strong { font-size: 1.02rem; max-width: 190px; }
+    .thanks-hud { right: 10px; bottom: 10px; gap: 6px; }
+    .thanks-btn { padding: 7px 11px; font-size: .68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thanks-spinner { animation: none; }
+    .thanks-person { animation: none; }
+}

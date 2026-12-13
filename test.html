@@ -14,12 +14,11 @@
         body.dark i, body.dark .fab, body.dark .fas, body.dark .far { color: #f0f3ff !important; }
         body.dark { background: radial-gradient(circle at 30% 10%, #0b1120, #020409) !important; }
         body.dark .glass-nav, body.dark .page-tabs, body.dark .glass-card { background: rgba(18, 24, 38, 0.75) !important; backdrop-filter: blur(20px) !important; border-color: rgba(255, 255, 255, 0.15) !important; }
-        body.dark .skill-badge, body.dark .game-bubble, body.dark .contact-btn, body.dark .repo-tile, body.dark .tab-btn:not(.active), body.dark .filter-chip, body.dark .video-card, body.dark .bili-stat-card, body.dark .level-progress-bg, body.dark .video-modal-content, body.dark .bili-search-box input { background: rgba(255, 255, 255, 0.12) !important; border-color: transparent !important; }
+        body.dark .skill-badge, body.dark .contact-btn, body.dark .repo-tile, body.dark .tab-btn:not(.active), body.dark .filter-chip, body.dark .video-card, body.dark .bili-stat-card, body.dark .level-progress-bg, body.dark .video-modal-content, body.dark .bili-search-box input { background: rgba(255, 255, 255, 0.12) !important; border-color: transparent !important; }
         body.dark .tab-btn.active { background: var(--primary-accent) !important; color: white !important; }
-        body.dark .repo-tile:hover, body.dark .skill-badge:hover, body.dark .game-bubble:hover, body.dark .contact-btn:hover, body.dark .video-card:hover { background: var(--primary-accent) !important; color: white !important; }
+        body.dark .repo-tile:hover, body.dark .skill-badge:hover, body.dark .contact-btn:hover, body.dark .video-card:hover { background: var(--primary-accent) !important; color: white !important; }
         body.dark input, body.dark .search-box input, body.dark .bili-search-box input { background: rgba(255, 255, 255, 0.15) !important; border-color: rgba(255, 255, 255, 0.3) !important; color: white !important; }
         body.dark input::placeholder, body.dark .bili-search-box input::placeholder { color: rgba(255, 255, 255, 0.6) !important; }
-        body.dark .timeline-item { border-bottom-color: rgba(255, 255, 255, 0.2) !important; }
         body.dark .bili-stat-value { color: #6c8dff !important; }
         body.dark .level-progress-fill { background: linear-gradient(90deg, #6c8dff, #a0b8ff) !important; }
         body.dark .video-stat { color: rgba(255,255,255,0.7) !important; }
@@ -43,9 +42,8 @@
         .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; color: #1f2a3e; }
         body.dark .section-title { color: white !important; }
         .badge-group { display: flex; flex-wrap: wrap; gap: 14px; }
-        .skill-badge, .game-bubble { background: rgba(108,141,255,0.12); padding: 10px 20px; border-radius: 40px; font-weight: 500; cursor: pointer; transition: all 0.25s var(--spring-easing); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; color: #1f2937; }
-        .skill-badge:hover, .game-bubble:hover { background: var(--primary-accent); color: white !important; transform: translateY(-3px) scale(1.02); }
-        .timeline-item { padding: 12px 0; border-bottom: 1px dashed rgba(0,0,0,0.1); display: flex; gap: 12px; align-items: center; }
+        .skill-badge { background: rgba(108,141,255,0.12); padding: 10px 20px; border-radius: 40px; font-weight: 500; cursor: pointer; transition: all 0.25s var(--spring-easing); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; color: #1f2937; }
+        .skill-badge:hover { background: var(--primary-accent); color: white !important; transform: translateY(-3px) scale(1.02); }
         .repo-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 16px; padding-bottom: 12px; scroll-snap-type: x mandatory; }
         .repo-grid::-webkit-scrollbar { height: 5px; }
         .repo-grid::-webkit-scrollbar-thumb { background: var(--primary-accent); border-radius: 10px; }
@@ -131,9 +129,6 @@
     <div class="page-tabs">
         <button class="tab-btn active" data-page="profile"><i class="fas fa-user-astronaut"></i><span> 主页</span></button>
         <button class="tab-btn" data-page="skills"><i class="fas fa-laptop-code"></i><span> 技能</span></button>
-        <button class="tab-btn" data-page="games"><i class="fas fa-gamepad"></i><span> 游戏</span></button>
-        <button class="tab-btn" data-page="identity"><i class="fas fa-id-card"></i><span> 身份</span></button>
-        <button class="tab-btn" data-page="experience"><i class="fas fa-history"></i><span> 经历</span></button>
         <button class="tab-btn" data-page="github"><i class="fab fa-github"></i><span> 仓库</span></button>
         <button class="tab-btn" data-page="bilibili"><i class="fas fa-code-branch"></i><span> 项目</span></button>
         <button class="tab-btn" data-page="contact"><i class="fas fa-address-card"></i><span> 联系</span></button>
@@ -187,45 +182,6 @@
                     <div class="skill-badge" data-url="https://developer.mozilla.org/"><i class="fab fa-js"></i> JavaScript / 前端魔法</div>
                 </div>
                 <div style="margin-top: 24px;"><p><i class="fas fa-tools"></i> 最近痴迷: 系统调优 · 独立游戏开发 · 跨端工具链</p></div>
-            </div>
-        </div>
-
-        <div id="gamesPage" class="page">
-            <div class="glass-card">
-                <div class="section-title"><i class="fas fa-dice-d6"></i> 游戏世界</div>
-                <div class="badge-group">
-                    <a href="https://www.minecraft.net/" target="_blank" class="game-bubble"><i class="fas fa-cube"></i> Minecraft</a>
-                    <a href="https://anuke.itch.io/mindustry" target="_blank" class="game-bubble"><i class="fas fa-industry"></i> Mindustry</a>
-                    <a href="https://deltarune.com/" target="_blank" class="game-bubble"><i class="fas fa-heart"></i> 三角符文</a>
-                    <a href="https://aqtk.qq.com/" target="_blank" class="game-bubble"><i class="fas fa-crosshairs"></i> 暗区突围</a>
-                    <a href="https://www.half-life.com/" target="_blank" class="game-bubble"><i class="fas fa-vial"></i> 半条命</a>
-                    <div class="game-bubble" style="cursor:default;"><i class="fas fa-puzzle-piece"></i> 怀旧 / 策略 / 沙盒</div>
-                </div>
-                <div style="margin-top: 24px; background: rgba(108,141,255,0.1); border-radius: 20px; padding: 12px;">
-                    <i class="fas fa-microphone-alt"></i> "游戏是第九艺术，我热衷在代码和关卡中创造张力。"
-                </div>
-            </div>
-        </div>
-
-        <div id="identityPage" class="page">
-            <div class="glass-card">
-                <div class="section-title"><i class="fas fa-fingerprint"></i> 身份光谱</div>
-                <ul style="list-style: none; line-height: 2.4;">
-                    <li><i class="fas fa-leaf" style="color: #4caf50; width: 32px;"></i> 中国共青团团员 · 青年先锋</li>
-                    <li><i class="fas fa-desktop" style="color: #ff9800;"></i> 希沃白板管理员 · 智慧教育实践者</li>
-                    <li><i class="fas fa-video" style="color: #e1306c;"></i> 视频创作者 · 记录技术生活</li>
-                    <li><i class="fas fa-hand-sparkles"></i> 开源贡献者、独立开发者</li>
-                </ul>
-            </div>
-        </div>
-
-        <div id="experiencePage" class="page">
-            <div class="glass-card">
-                <div class="section-title"><i class="fas fa-rocket"></i> 硬核折腾史</div>
-                <div class="timeline-item"><i class="fas fa-ubuntu" style="color: #e95420;"></i> 为朋友成功装机 + 部署 lUbuntu，优化开发环境</div>
-                <div class="timeline-item"><i class="fas fa-code-branch"></i> 从零搭建个人服务器 · 内网穿透 & Docker 玩法</div>
-                <div class="timeline-item"><i class="fas fa-gamepad"></i> 社区中帮助萌新解决问题</div>
-                <div class="timeline-item"><i class="fas fa-quote-right"></i> "别问，问就是在调试中成长"</div>
             </div>
         </div>
 

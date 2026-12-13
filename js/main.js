@@ -4,12 +4,10 @@
 const PAGE_MODULES = [
     { id: 'profile', name: '主页', icon: 'fas fa-user-astronaut', module: window.ProfileModule },
     { id: 'skills', name: '技能', icon: 'fas fa-laptop-code', module: window.SkillsModule },
-    { id: 'games', name: '游戏', icon: 'fas fa-gamepad', module: window.GamesModule },
-    { id: 'identity', name: '身份', icon: 'fas fa-id-card', module: window.IdentityModule },
-    { id: 'experience', name: '经历', icon: 'fas fa-history', module: window.ExperienceModule },
     { id: 'github', name: '仓库', icon: 'fab fa-github', module: window.GitHubModule },
     { id: 'bilibili', name: '项目', icon: 'fas fa-code-branch', module: window.BilibiliModule },
-    { id: 'contact', name: '联系', icon: 'fas fa-address-card', module: window.ContactModule }
+    { id: 'contact', name: '联系', icon: 'fas fa-address-card', module: window.ContactModule },
+    { id: 'thanks', name: '感谢', icon: 'fas fa-star', module: window.ThanksModule, special: true }
 ];
 
 let currentPageId = 'profile';
@@ -51,6 +49,12 @@ function buildTabs() {
         btn.tabIndex = page.id === currentPageId ? 0 : -1;
         if (page.id === currentPageId) btn.classList.add('active');
         btn.innerHTML = `<i class="${page.icon}" aria-hidden="true"></i><span>${page.name}</span>`;
+        if (page.special) {
+            /* 特别标注：感谢栏在导航上带金色标记 */
+            btn.classList.add('tab-btn--special');
+            btn.setAttribute('aria-label', `${page.name}（特别标注）`);
+            btn.title = '特别标注';
+        }
         btn.addEventListener('click', () => switchPage(page.id));
         btn.addEventListener('keydown', (event) => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -271,7 +275,7 @@ function initPointerAtmosphere() {
 
 function initRipples() {
     document.addEventListener('pointerdown', event => {
-        const target = event.target.closest('.tab-btn, .contact-btn, .filter-chip, .theme-toggle, .skill-badge, .game-bubble, .video-modal-btn, .avatar-circle-big');
+        const target = event.target.closest('.tab-btn, .contact-btn, .filter-chip, .theme-toggle, .skill-badge, .thanks-btn, .video-modal-btn, .avatar-circle-big');
         if (!target || target.disabled) return;
         const rect = target.getBoundingClientRect();
         const ripple = document.createElement('span');

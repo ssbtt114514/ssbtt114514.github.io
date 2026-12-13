@@ -14,5 +14,9 @@ window.APP_CONFIG = {
     CONFIG_JSON_URL: './config.json',
 
     // QQ空间
-    QQ_ZONE_URL: 'https://user.qzone.qq.com/'
+    QQ_ZONE_URL: 'https://user.qzone.qq.com/',
+
+    // 感谢栏名单：优先 thank/thank.svc，其次 thank/thank.csv
+    // （末尾两项是根目录兜底，放哪个都能读到）
+    THANK_DATA_URLS: ['./thank/thank.svc', './thank/thank.csv', './thank.svc', './thank.csv']
 };

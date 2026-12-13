@@ -177,21 +177,29 @@ ssbtt114514.github.io/
 │   ├── liquid-glass.css        # 液态玻璃材质
 │   ├── animations.css          # 页面 / reveal / ripple / Monet 动画
 │   ├── themes.css              # Light / Dark Theme
+│   ├── thanks.css              # 感谢栏：星空舞台 / 人物卡 / 特别标注
 │   └── responsive.css          # 移动端适配
 │
 ├── js/
 │   ├── main.js                 # 应用入口、Tab、主题、Motion
 │   ├── utils.js                # 通用工具
+│   ├── vendor/                 # 本地化的 three.js 依赖
+│   │   ├── three.module.js
+│   │   ├── three.core.js
+│   │   └── OrbitControls.js
 │   └── modules/                # 功能模块
 │       ├── profile.js
 │       ├── skills.js
-│       ├── games.js
-│       ├── identity.js
-│       ├── experience.js
 │       ├── github.js
 │       ├── bilibili.js
 │       ├── contact.js
+│       ├── thanks.js            # 感谢栏：名单解析 + 人物卡片
+│       ├── starfield.js         # 感谢栏：3D 星空引擎
 │       └── colortheme.js
+│
+├── thank/                      # 感谢栏名单数据
+│   ├── thank.example.csv       # 名单格式示例
+│   └── README.md               # 名单文件说明
 │
 ├── easter-egg.html             # 头像彩蛋页面
 ├── module.html                  # 模块开发示例
@@ -248,6 +256,48 @@ const PAGE_MODULES = [
 <script src="js/modules/blog.js"></script>
 <script src="js/main.js"></script>
 ```
+
+## 感谢栏 · 3D 星空
+
+导航最后一个「感谢」Tab 是一块 3D 星空：每一颗星星代表一位被感谢的人。
+
+- **特别标注**：Tab 与页面标题都带金色标记（`特别标注` 徽章 + ★ 角标）。
+- **星空交互**：拖动旋转视角、滚轮缩放、点击星星查看留言；星星持续闪烁。
+- **人物卡片**：点击后右侧显示 —— 头像（上）、名字（中）、留言（下）。
+- **名字标签**：默认给 40 人以内的名单直接标注名字，人数多时可点「显示名字」切换。
+
+### 名单文件
+
+名单放在 `thank/` 目录，页面按顺序读取 `thank/thank.svc` → `thank/thank.csv`，
+两个都没有时使用内置示例数据。
+
+```text
+name,data,say
+张三,MTIzNDU2Nzg=,谢谢你一直陪着我
+李四,ODc2NTQzMjE=,祝你前程似锦
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `name` | 姓名，显示在星星旁 |
+| `data` | QQ 号的 base64 编码（也兼容明文 QQ 号） |
+| `say` | 留下的一句话 |
+
+生成 base64：`echo -n "QQ号" | base64`。
+解密后通过 QQ 头像接口取图：`https://q.qlogo.cn/headimg_dl?dst_uin=<QQ号>&spec=640`。
+
+改完名单只要刷新页面即可，不需要动任何代码。详细说明见 `thank/README.md`。
+
+### 技术要点
+
+| 内容 | 实现 |
+| --- | --- |
+| 3D 引擎 | three.js r180（`js/vendor/` 本地化，不依赖 CDN） |
+| 星星渲染 | `THREE.Points` + 自定义 ShaderMaterial，顶点着色器控制闪烁 |
+| 星座结构 | 按姓名首字分组，斐波那契球面分布枝干，淡线连成星图 |
+| 相机 | `OrbitControls`，阻尼旋转 / 缩放，闲置 4 秒后自动旋转 |
+| 拾取 | 射线到星点的像素级距离判定，避免小星星点不中 |
+| 性能 | 页面不可见时暂停渲染；`prefers-reduced-motion` 下关闭自动旋转 |
 
 ## 自定义动态色
 

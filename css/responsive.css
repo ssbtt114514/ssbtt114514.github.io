@@ -2,7 +2,7 @@
    responsive.css — touch / mobile tuning
    ========================================================= */
 @media (pointer: coarse) {
-    .tab-btn:hover, .contact-btn:hover, .skill-badge:hover, .game-bubble:hover { transform: none; }
+    .tab-btn:hover, .contact-btn:hover, .skill-badge:hover, .thanks-btn:hover { transform: none; }
 }
 
 @media (max-width: 900px) {
